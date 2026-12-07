@@ -10,7 +10,7 @@ it in JavaScript files so that:
 """
 
 import os
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, make_response
 
 config_bp = Blueprint('config', __name__)
 
@@ -32,4 +32,6 @@ def get_client_config():
     if not config["apiKey"]:
         return jsonify({"error": "Firebase client config not set. Check server environment variables."}), 500
 
-    return jsonify(config)
+    resp = make_response(jsonify(config))
+    resp.headers["Cache-Control"] = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+    return resp

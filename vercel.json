@@ -31,6 +31,20 @@
       },
       "continue": true
     },
+    {
+      "src": "^/(|landing|about|contact|privacy|app|dashboard|inventory|billing|tax|chatbot)$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
     { "src": "/api/(.*)", "dest": "api/index.py" },
     { "src": "/js/(.*)", "dest": "frontend/js/$1" },
     { "src": "/css/(.*)", "dest": "frontend/css/$1" },
